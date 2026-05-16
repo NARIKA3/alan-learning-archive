@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alan的学习档案</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-card-hover: #1c2333;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-secondary: #8b949e;
+  --accent: #58a6ff;
+  --accent-green: #3fb950;
+  --accent-orange: #d2991d;
+  --accent-red: #f85149;
+  --accent-purple: #a371f7;
+  --accent-cyan: #39d2c0;
+  --radius: 14px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+/* ====== Hero ====== */
+.hero {
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero .avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin-bottom: 20px;
+  box-shadow: 0 0 40px rgba(102,126,234,0.3);
+}
+.hero h1 {
+  font-size: 2.5rem; font-weight: 900; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #58a6ff 0%, #a371f7 50%, #db61a2 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero .subtitle { color: var(--text-secondary); font-size: 1.1rem; margin-top: 8px; }
+.hero .stats-row { display: flex; gap: 24px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+.hero .stat {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 20px; font-size: 0.85rem;
+}
+.hero .stat strong { color: var(--accent-cyan); }
+
+/* ====== Subject Grid ====== */
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+.section-label {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--text-secondary); margin-bottom: 16px; padding-left: 4px;
+}
+
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+.subject-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  text-decoration: none; color: var(--text);
+  transition: var(--transition); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.subject-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.subject-card::after {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.06; transition: var(--transition);
+}
+.subject-card:hover::after { transform: scale(2.5); }
+.subject-card.os::after  { background: var(--accent); }
+.subject-card.ds::after  { background: var(--accent-green); }
+.subject-card.net::after { background: var(--accent-purple); }
+.subject-card.co::after  { background: var(--accent-orange); }
+
+.subject-card .card-icon { font-size: 2rem; }
+.subject-card .card-title { font-size: 1.1rem; font-weight: 800; }
+.subject-card .card-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+.subject-card .card-meta {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;
+}
+.subject-card .tag {
+  font-size: 0.7rem; padding: 3px 10px; border-radius: 12px;
+  font-weight: 700; white-space: nowrap;
+}
+.tag-done { background: rgba(63,185,80,0.15); color: var(--accent-green); }
+.tag-wip  { background: rgba(210,153,29,0.15); color: var(--accent-orange); }
+.tag-todo { background: rgba(110,118,129,0.15); color: var(--text-muted); }
+
+.subject-card.disabled {
+  opacity: 0.45; pointer-events: none;
+}
+
+/* ====== Footer ====== */
+.footer {
+  text-align: center; padding: 40px 24px;
+  color: var(--text-secondary); font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* ====== Responsive ====== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.8rem; }
+  .hero { padding: 50px 20px 40px; }
+  .subject-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== Hero ====== -->
+<header class="hero">
+  <div class="avatar">🎓</div>
+  <h1>Alan的学习档案</h1>
+  <p class="subtitle">计算机考研 · 知识体系 · 期末复习</p>
+  <div class="stats-row">
+    <div class="stat">📚 已整理 <strong>1</strong> 门课程</div>
+    <div class="stat">📝 涵盖 <strong>8</strong> 个章节</div>
+    <div class="stat">🛠️ 持续更新中</div>
+  </div>
+</header>
+
+<!-- ====== Subject Cards ====== -->
+<div class="container">
+
+  <p class="section-label">📖 专业课复习</p>
+
+  <div class="subject-grid">
+
+    <!-- 操作系统 — 已完成 -->
+    <a href="os_review.html" class="subject-card os">
+      <div class="card-icon">🖥️</div>
+      <div class="card-title">操作系统</div>
+      <div class="card-desc">进程调度、PV操作、死锁银行家、内存页面置换、磁盘调度、文件系统等 8 章完整复习</div>
+      <div class="card-meta">
+        <span class="tag tag-done">✅ 已完成</span>
+        <span class="tag tag-done">📐 含算法动画</span>
+      </div>
+    </a>
+
+    <!-- 数据结构 — 待完成 -->
+    <div class="subject-card ds disabled">
+      <div class="card-icon">🌳</div>
+      <div class="card-title">数据结构</div>
+      <div class="card-desc">线性表、栈队列、树与二叉树、图、查找、排序 —— 计划整理中</div>
+      <div class="card-meta">
+        <span class="tag tag-todo">📋 待整理</span>
+      </div>
+    </div>
+
+    <!-- 计算机网络 — 待完成 -->
+    <div class="subject-card net disabled">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">计算机网络</div>
+      <div class="card-desc">OSI七层、TCP/IP、HTTP、DNS、路由算法 —— 计划整理中</div>
+      <div class="card-meta">
+        <span class="tag tag-todo">📋 待整理</span>
+      </div>
+    </div>
+
+    <!-- 计算机组成原理 — 待完成 -->
+    <div class="subject-card co disabled">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">计算机组成原理</div>
+      <div class="card-desc">数据的表示、运算器、存储器层次、指令系统、CPU、总线 —— 计划整理中</div>
+      <div class="card-meta">
+        <span class="tag tag-todo">📋 待整理</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== Footer ====== -->
+<footer class="footer">
+  <p>Alan的学习档案 · Powered by <a href="#">Cloudflare Pages</a></p>
+  <p style="margin-top:4px;">持续更新中 · 408 考研复习系统</p>
+</footer>
+
+</body>
+</html>

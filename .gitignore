@@ -1,0 +1,12 @@
+# 排除作业文件和大型文件
+*.pdf
+*.docx
+*.doc
+*_题解*.html
+ceshi*.html
+answer/
+解题图形/
+.claude/
+
+# macOS
+.DS_Store
